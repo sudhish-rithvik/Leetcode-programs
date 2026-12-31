@@ -1,14 +1,15 @@
-class Solution(object):
+class Solution:
     def maxSubarrayLength(self, nums, k):
-        count = {}
+        freq = {}
         left = 0
         ans = 0
 
         for right in range(len(nums)):
-            count[nums[right]] = count.get(nums[right], 0) + 1
+            x = nums[right]
+            freq[x] = freq.get(x, 0) + 1
 
-            while count[nums[right]] > k:
-                count[nums[left]] -= 1
+            while freq[x] > k:
+                freq[nums[left]] -= 1
                 left += 1
 
             ans = max(ans, right - left + 1)
