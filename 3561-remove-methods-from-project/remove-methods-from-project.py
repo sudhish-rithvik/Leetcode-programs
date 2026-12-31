@@ -1,36 +1,23 @@
-class Solution(object):
+class Solution:
     def remainingMethods(self, n, k, invocations):
-        """
-        :type n: int
-        :type k: int
-        :type invocations: List[List[int]]
-        :rtype: List[int]
-        """
         graph = [[] for _ in range(n)]
 
-        for u, v in invocations:
-            graph[u].append(v)
+        for a, b in invocations:
+            graph[a].append(b)
 
-        suspicious = [False] * n
+        suspicious = set([k])
+        stack = [k]
 
-        def dfs(node):
-            suspicious[node] = True
-            for nei in graph[node]:
-                if not suspicious[nei]:
-                    dfs(nei)
+        while stack:
+            node = stack.pop()
 
-        # Mark all suspicious methods
-        dfs(k)
+            for nxt in graph[node]:
+                if nxt not in suspicious:
+                    suspicious.add(nxt)
+                    stack.append(nxt)
 
-        # Check if any non-suspicious method calls a suspicious one
-        for u, v in invocations:
-            if (not suspicious[u]) and suspicious[v]:
+        for a, b in invocations:
+            if a not in suspicious and b in suspicious:
                 return list(range(n))
 
-        # Return remaining methods
-        ans = []
-        for i in range(n):
-            if not suspicious[i]:
-                ans.append(i)
-
-        return ans
+        return [i for i in range(n) if i not in suspicious]
